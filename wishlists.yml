@@ -162,7 +162,60 @@ people:
         height: 120px
         url: https://www.sweetwater.com/store/detail/ICONStickbag--gator-icon-series-drumstick-bag
 
-      - title: money
+      - title: mikasa volleyball
+        image: https://cdn11.bigcommerce.com/s-cf8ys9ikz8/images/stencil/1920w/attribute_rule_images/4135_source_1736445792.jpg
+        alt: mikasa volleyball
+        width: 120px
+        height: 120px
+        url: https://www.volleyballusa.com/mikasa-v200w-indoor-fivb-game-ball-free-shipping/
+
+      - title: molten volleyball 
+        image: https://www.allvolleyball.com/cdn/shop/files/V5M5000-3USA.jpg?v=1744059766&width=160
+        alt: molten volleyball
+        width: 120px
+        height: 120px
+        url: https://www.allvolleyball.com/products/molten-flistatec-usav-v5m5000-3usa-volleyball
+
+      - title: volleyball cart
+        image: https://www.allvolleyball.com/cdn/shop/files/a25-758blk_5.jpg?v=1744059854&width=900
+        alt: volleyball cart
+        width: 120px
+        height: 120px
+        url: https://www.allvolleyball.com/products/tachikara-collapsible-ball-hammock
+
+
+      - title: setter target
+        image: https://www.allvolleyball.com/cdn/shop/files/spectrum-volleyball-precision-trainer-volleybal-equipment-training.jpg?v=1744059846&width=160
+        alt: setter target
+        width: 120px
+        height: 120px
+        url: https://www.allvolleyball.com/products/spectrum-volleyball-precision-trainer
+
+
+      - title: boundary line
+        image: https://cdn11.bigcommerce.com/s-cf8ys9ikz8/images/stencil/1920w/products/172/2007/Sliders-Attachments-2-Courts-Medium__09614.1718227548.jpg?c=2
+        alt: boundary line
+        width: 120px
+        height: 120px
+        url: https://www.volleyballusa.com/2-inch-pro-adjustable-boundary-lines-in-stock-ships-within-24-hours/
+
+
+      - title: electric drum triggers (5)
+        image: https://media.sweetwater.com/m/products/image/e513788b0dTWLjrLePeLMBmzNYwK5c95d2mJ2cUA.jpg?ha=e513788b0d02ea285f70a54a46cbbd83d485358c&quality=82&width=750
+        alt: triggers
+        width: 120px
+        height: 120px
+        url: https://www.sweetwater.com/store/detail/BHSZT1--rtom-single-zone-trigger-for-black-hole-practice-system
+
+
+      - title: electric drum module
+        image: https://media.sweetwater.com/m/products/image/7e7f587e1d6zUDNDauxEDrd7J6gcbBh0zP1GjWRf.jpg?ha=7e7f587e1da6b44291f5a07ca662e933d3e0469a&quality=82&width=750
+        alt: drum module
+        width: 120px
+        height: 120px
+        url: https://www.sweetwater.com/store/detail/V31Mod--roland-v-drums-v31-drum-sound-module?cond=V31Modd3
+
+       - title: money
         image: https://cdn-icons-png.flaticon.com/512/10384/10384161.png
         alt: money
         width: 120px
