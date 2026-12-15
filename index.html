@@ -1,210 +1,863 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Southern Koch Christmas Wishlists</title>
-    <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
-    <style>
-        body {
-            background-color: #18181b;
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-        }
-        .top {
-            text-align: center;
-            color: white;
-            background-color: #211d1d;
-            padding: 20px;
-        }
-        .wrapper {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 25px;
-            max-width: 1300px;
-            margin: 0 auto;
-            padding: 40px 20px;
-            text-align: center;
-            align-items: start;
-        }
-        .card {
-            background-color: #fbfbfa;
-            border: 1px solid #2e1515;
-            box-shadow: #827c7c 0px 0px 10px;
-            border-radius: 10px;
-            padding: 30px 20px;
-            box-sizing: border-box;
-        }
-        .card h1 {
-            color: #211d1d;
-            margin-top: 0;
-            font-size: 1.5rem;
-        }
-        .item-img {
-            display: block;
-            margin: 0 auto 10px auto;
-            max-width: 100%;
-            border-radius: 10px;
-            object-fit: cover;
-        }
-        .btn {
-            background-color: #0d0d0d;
-            color: white;
-            border: 1px solid #fbfbfa;
-            padding: 10px 20px;
-            cursor: pointer;
-            border-radius: 8px;
-            font-size: 14px;
-            margin-top: 8px;
-        }
-        .btn:hover {
-            background-color: #4a4343;
-        }
-        .list-container {
-            display: none;
-            margin-top: 20px;
-        }
-        .items-box {
-            color: #eae1e1;
-            background-color: #342f2f;
-            padding: 15px;
-            font-size: 15px;
-            margin-bottom: 10px;
-            border-radius: 8px;
-            line-height: 1.5;
-            text-align: left;
-        }
-        .wishlist-item {
-            text-align: center;
-            margin-bottom: 20px;
-            padding-bottom: 15px;
-            border-bottom: 1px solid #4a4343;
-        }
-        .wishlist-item:last-child {
-            margin-bottom: 0;
-            padding-bottom: 0;
-            border-bottom: none;
-        }
-        .item-link-btn {
-            display: inline-block;
-            margin: 8px auto 0 auto;
-        }
-    </style>
-</head>
-<body>
-    <div class="top">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Tyler | Christmas Wishlist</title>
+
+        <style>
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                font-family: Arial, sans-serif;
+                background: #f4f5f7;
+                color: #151821;
+            }
+
+            button, input, select {
+                font: inherit;
+            }
+
+            button, a, select {
+                cursor: pointer;
+            }
+
+            a {
+                text-decoration: none;
+                color: inherit;
+            }
+
+            .announcement {
+                background: #1763ed;
+                color: white;
+                text-align: center;
+                padding: 10px;
+                font-size: 12px;
+                letter-spacing: 2px;
+                font-weight: bold;
+            }
+
+            header {
+                background: #10141e;
+                color: white;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 20px max(5%, 20px);
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+
+            .logo {
+                font-size: 25px;
+                font-weight: 900;
+                letter-spacing: -1px;
+            }
+
+            .logo span {
+                color: #629bff;
+            }
+
+            nav {
+                display: flex;
+                gap: 22px;
+                font-size: 14px;
+            }
+
+            nav a:hover {
+                color: #629bff;
+            }
+
+            .bag {
+                background: #252c3b;
+                color: white;
+                border: 1px solid #475064;
+                padding: 12px 18px;
+                border-radius: 8px;
+            }
+
+            .hero {
+                background: radial-gradient(ellipse at 85% 20%, #234d9b, transparent 55%), #10141e;
+                color: white;
+                padding: 65px 6% 75px;
+            }
+
+            .eyebrow {
+                color: #8cb5ff;
+                letter-spacing: 3px;
+                font-size: 12px;
+                font-weight: bold;
+            }
+
+            .hero h1 {
+                font-size: clamp(42px, 7vw, 86px);
+                letter-spacing: -3px;
+                line-height: 1;
+                margin: 18px 0;
+            }
+
+            .hero p {
+                color: #c1cbdc;
+                max-width: 480px;
+                line-height: 1.6;
+            }
+
+            .primary {
+                display: inline-block;
+                background: #1763ed;
+                color: white;
+                padding: 13px 20px;
+                border: 0;
+                border-radius: 7px;
+                font-weight: bold;
+            }
+
+            .primary:hover {
+                background: #104bc0;
+            }
+
+            main {
+                max-width: 1400px;
+                margin: auto;
+                padding: 35px 5% 70px;
+            }
+
+            .toolbar {
+                display: flex;
+                gap: 12px;
+                flex-wrap: wrap;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            .filters {
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+
+            .filter {
+                border: 1px solid #d6dae2;
+                background: white;
+                padding: 10px 15px;
+                border-radius: 30px;
+            }
+
+            .filter.active {
+                background: #10141e;
+                color: white;
+                border-color: #10141e;
+            }
+
+            input, select {
+                border: 1px solid #d6dae2;
+                border-radius: 8px;
+                padding: 12px;
+                background: white;
+                max-width: 100%;
+            }
+
+            .search {
+                flex: 1;
+                min-width: 170px;
+            }
+
+            .count {
+                color: #667085;
+                font-size: 14px;
+                margin: 20px 0;
+            }
+
+            .grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+                gap: 20px;
+            }
+
+            .card {
+                background: white;
+                border: 1px solid #e1e4ea;
+                border-radius: 12px;
+                overflow: hidden;
+                display: flex;
+                flex-direction: column;
+                transition: transform .2s, box-shadow .2s;
+            }
+
+            .card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 12px 28px #14223a15;
+            }
+
+            .photo {
+                height: 230px;
+                padding: 22px;
+                position: relative;
+                display: grid;
+                place-items: center;
+                background: white;
+            }
+
+            .photo img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+                min-height: 0;
+                max-height: 186px;
+            }
+
+            .save {
+                position: absolute;
+                right: 12px;
+                top: 12px;
+                border: 1px solid #e1e4ea;
+                border-radius: 50%;
+                width: 38px;
+                height: 38px;
+                background: white;
+                font-size: 23px;
+                color: #1763ed;
+            }
+
+            .info {
+                padding: 18px;
+                border-top: 1px solid #eef0f4;
+                display: flex;
+                flex-direction: column;
+                flex: 1;
+                gap: 10px;
+            }
+
+            .category {
+                font-size: 11px;
+                text-transform: uppercase;
+                letter-spacing: 1.4px;
+                color: #1763ed;
+                font-weight: bold;
+            }
+
+            .info h3 {
+                font-size: 17px;
+                margin: 0;
+                text-transform: capitalize;
+                line-height: 1.4;
+            }
+
+            .retailer {
+                font-size: 13px;
+                color: #667085;
+                margin: 0 0 8px;
+            }
+
+            .info .primary {
+                margin-top: auto;
+                text-align: center;
+            }
+
+            footer {
+                background: #10141e;
+                color: #aab5c9;
+                text-align: center;
+                padding: 28px;
+                font-size: 13px;
+            }
+
+            dialog {
+                border: 0;
+                border-radius: 14px;
+                width: min(480px, 92vw);
+                padding: 24px;
+                max-height: 85vh;
+            }
+
+            dialog::backdrop {
+                background: #0009;
+            }
+
+            .saved-row {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+                border-bottom: 1px solid #eee;
+                padding: 12px 0;
+            }
+
+            .saved-row img {
+                width: 60px;
+                height: 60px;
+                object-fit: contain;
+            }
+
+            .saved-row a {
+                flex: 1;
+            }
+
+            .remove {
+                background: white;
+                border: 1px solid #ddd;
+                border-radius: 6px;
+                padding: 7px;
+            }
+
+            .dialog-top {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+
+            @media (max-width: 600px) {
+                nav {
+                    display: none;
+                }
+
+                .grid {
+                    grid-template-columns: repeat(2, minmax(0, 1fr));
+                    gap: 10px;
+                }
+
+                .photo {
+                    height: 155px;
+                    padding: 12px;
+                }
+
+                .photo img {
+                    max-height: 130px;
+                }
+
+                .info {
+                    padding: 12px;
+                }
+
+                .info h3 {
+                    font-size: 14px;
+                }
+
+                .info .primary {
+                    font-size: 12px;
+                    padding: 12px 5px;
+                }
+
+                .hero {
+                    padding: 45px 5%;
+                }
+
+                .hero h1 {
+                    letter-spacing: -2px;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="announcement">
+            CHRISTMAS COLLECTION · 2026
+        </div>
+
         <header>
-            <h1 id="page-title">Southern Koch Christmas Wishlists</h1>
+            <a class="logo" href="#">TYLER<span>.</span></a>
+
+            <nav>
+                <a href="#products" data-nav="All">All Gifts</a>
+                <a href="#products" data-nav="Drums">Drums</a>
+                <a href="#products" data-nav="Recording">Recording</a>
+                <a href="#products" data-nav="Volleyball">Volleyball</a>
+            </nav>
+
+            <button class="bag" id="bag">Saved gifts (0)</button>
         </header>
-    </div>
 
-    <div id="wishlist-wrapper" class="wrapper"></div>
+        <section class="hero">
+            <div class="eyebrow">THE HOLIDAY WISHLIST</div>
 
-    <script>
-        function formatSize(value, fallback = '100px') {
-            if (value === undefined || value === null || value === '') {
-                return fallback;
+            <h1>Gear up.<br>Gift better.</h1>
+
+            <p>Explore Tyler’s Christmas picks — from drum gear and studio essentials to volleyball equipment.</p>
+
+            <a class="primary" href="#products">
+                Explore the collection ↓
+            </a>
+        </section>
+
+        <main id="products">
+            <h2>Shop the wishlist</h2>
+
+            <div class="toolbar">
+                <div class="filters" id="filters"></div>
+
+                <input class="search" id="search" placeholder="Search gifts..." aria-label="Search gifts">
+
+                <select id="sort" aria-label="Sort gifts">
+                    <option value="original">Wishlist order</option>
+                    <option value="az">Name: A–Z</option>
+                    <option value="za">Name: Z–A</option>
+                </select>
+            </div>
+
+            <p class="count" id="count"></p>
+
+            <div class="grid" id="grid"></div>
+        </main>
+
+        <footer>
+            TYLER. &nbsp; | &nbsp; Christmas Wishlist 2026 · Purchases are made through the original retailers.
+        </footer>
+
+        <dialog id="dialog">
+            <div class="dialog-top">
+                <h2>Saved gifts</h2>
+
+                <button class="remove" id="close">Close</button>
+            </div>
+
+            <div id="saved-list"></div>
+
+            <p class="retailer">Saved on this browser only. Saving a gift does not reserve or purchase it.</p>
+        </dialog>
+
+        <script>
+            const products = [
+                {
+                    "title": "Double Kick Pedal",
+                    "image": "https://media.sweetwater.com/api/i/version-3f8a7dabb7a4155de1ce2e81a52d1ffdab5a3b21__q-82__w-750__hmac-71758c66687b2dcbc85e0f3a6b36064a6f76215a/images/items/750/P532-large.jpg",
+                    "alt": "Double Kick Pedal",
+                    "width": "120px",
+                    "height": "120px",
+                    "url": "https://www.sweetwater.com/store/detail/P532--pearl-p532-double-bass-drum-pedal-double-chain",
+                    "category": "Drums"
+                },
+                {
+                    "title": "TASCAM US-16x08 USB Audio Interface",
+                    "image": "https://media.sweetwater.com/m/products/image/bec335f3c8u5czXuQExa6FUhuENF3nrel9tlyrAW.jpg?ha=bec335f3c852a843653ccf5b6abd3278ab687688&quality=82&width=1000",
+                    "alt": "audio interface",
+                    "width": "120px",
+                    "height": "120px",
+                    "url": "https://www.sweetwater.com/store/detail/US16x08--tascam-us-16x08-usb-audio-interface",
+                    "category": "Recording"
+                },
+                {
+                    "title": "7 Piece Drum Microphones",
+                    "image": "https://media.sweetwater.com/m/products/image/e994e4e0f1t55XNRAIO4OxBrX9k748F4mA0KjBTb.png?ha=e994e4e0f1e359e8f188d0afe23dea9785fd68c9&quality=82&width=750",
+                    "alt": "7 piece drum microphones",
+                    "width": "120px",
+                    "height": "120px",
+                    "url": "https://www.sweetwater.com/store/detail/BC1200Bun1--behringer-bc1200-7-piece-drum-microphone-bundle-with-stands-and-cables",
+                    "category": "Recording"
+                },
+                {
+                    "title": "tom drum heads (bundle)",
+                    "image": "https://media.sweetwater.com/m/products/image/9c44700340HSASN2lwrjRkTJHYtc9OnIReiD10Eg.jpg?ha=9c44700340788b66dafaa9d184e7582b61343864&quality=82&width=600",
+                    "alt": "tom drum heads",
+                    "width": "120px",
+                    "height": "120px",
+                    "url": "https://www.sweetwater.com/store/detail/ETPG2CTDS--evans-g2-tom-pack-12-inch-13-inch-16-inch-coated",
+                    "category": "Drums"
+                },
+                {
+                    "title": "snare head (top)",
+                    "image": "https://media.sweetwater.com/m/products/image/bddca281b1gkKnLSIlr7xYHlMBd4FSecQRr8Jqyr.jpg?ha=bddca281b18c105ccd3a591bc14271a21fba7535&quality=82&width=600",
+                    "alt": "snare head (top)",
+                    "width": "120px",
+                    "height": "120px",
+                    "url": "https://www.sweetwater.com/store/detail/B14HDD--evans-genera-hd-dry-drumhead-14-inch",
+                    "category": "Drums"
+                },
+                {
+                    "title": "snare head (bottom)",
+                    "image": "https://media.sweetwater.com/m/products/image/abd1b4ab35yrpzAnRrpSugLtc2xqKUGes8b9VaQ7.jpg?ha=abd1b4ab3583a870897907e9b38dae9b6195bb3f&quality=82&width=600",
+                    "alt": "snare head (bottom)",
+                    "width": "120px",
+                    "height": "120px",
+                    "url": "https://www.sweetwater.com/store/detail/S14H30--evans-snare-side-drumhead-14-inch-clear",
+                    "category": "Drums"
+                },
+                {
+                    "title": "20 inch ride",
+                    "image": "https://media.sweetwater.com/m/products/image/550b38abccXOpdVAn8yK7Ffmn4g6pqjYV06DHlxj.jpg?ha=550b38abcc1a07ac595551e9dc0cfa7989a8e479&quality=82&width=600",
+                    "alt": "20 inch ride",
+                    "width": "120px",
+                    "height": "120px",
+                    "url": "https://www.sweetwater.com/store/detail/K0965--zildjian-k-custom-dark-ride-cymbal-20-inch",
+                    "category": "Drums"
+                },
+                {
+                    "title": "19 inch crash",
+                    "image": "https://media.sweetwater.com/m/products/image/9978fd8a32j543yedSeYStWsXx6zHnajRnERjcEC.jpg?ha=9978fd8a32e9ef8adaccf89f93874d05445b4316&quality=82&width=600",
+                    "alt": "19 inch crash",
+                    "width": "120px",
+                    "height": "120px",
+                    "url": "https://www.sweetwater.com/store/detail/B19DUC--meinl-cymbals-byzance-extra-dry-dual-crash-cymbal-19-inch",
+                    "category": "Drums"
+                },
+                {
+                    "title": "19 inch thin crash",
+                    "image": "https://media.sweetwater.com/m/products/image/f6c2ff8032U1Sa4NkwrQbgWUpHJpU1OLfwAMn05j.jpg?ha=f6c2ff80323df5cdb4dfa36a47045c04412f12c2&quality=82&width=600",
+                    "alt": "19 inch thin crash",
+                    "width": "120px",
+                    "height": "120px",
+                    "url": "https://www.sweetwater.com/store/detail/B19MTC--meinl-cymbals-byzance-traditional-medium-thin-crash-cymbal-19-inch",
+                    "category": "Drums"
+                },
+                {
+                    "title": "practice drum kit",
+                    "image": "https://media.sweetwater.com/m/products/image/c0e75c8c505VkGXqWEOINF6gIUpL2cIU0Swf6FRv.jpg?ha=c0e75c8c50ff963ed90719612ae7e39d072fa64c&quality=82&width=750",
+                    "alt": "practice drum kit",
+                    "width": "120px",
+                    "height": "120px",
+                    "url": "https://www.sweetwater.com/store/detail/DWCPPADTS5A--dw-go-anywhere-complete-practice-pad-set-with-stand",
+                    "category": "Drums"
+                },
+                {
+                    "title": "mesh drum snap ons (14 inch)",
+                    "image": "https://media.sweetwater.com/m/products/image/095cf9e1f6IIFnq16b14jcnUr38ta3GOB7RmlQz9.jpg?ha=095cf9e1f6eea1ebe5aa7575871e88fabfb7d0e3&quality=82&width=600",
+                    "alt": "mesh drum snap ons (14 inch)",
+                    "width": "120px",
+                    "height": "120px",
+                    "url": "https://www.sweetwater.com/store/detail/Blackhole14--rtom-black-hole-snap-on-mesh-practice-pad-14-inch",
+                    "category": "Drums"
+                },
+                {
+                    "title": "mesh drum snap ons (10 inch)",
+                    "image": "https://media.sweetwater.com/m/products/image/095cf9e1f6IIFnq16b14jcnUr38ta3GOB7RmlQz9.jpg?ha=095cf9e1f6eea1ebe5aa7575871e88fabfb7d0e3&quality=82&width=600",
+                    "alt": "mesh drum snap ons (10 inch)",
+                    "width": "120px",
+                    "height": "120px",
+                    "url": "https://www.sweetwater.com/store/detail/Blackhole10--rtom-black-hole-snap-on-mesh-practice-pad-10-inch",
+                    "category": "Drums"
+                },
+                {
+                    "title": "mesh drum snap ons (12 inch)",
+                    "image": "https://media.sweetwater.com/m/products/image/095cf9e1f6IIFnq16b14jcnUr38ta3GOB7RmlQz9.jpg?ha=095cf9e1f6eea1ebe5aa7575871e88fabfb7d0e3&quality=82&width=600",
+                    "alt": "mesh drum snap ons (12 inch)",
+                    "width": "120px",
+                    "height": "120px",
+                    "url": "https://www.sweetwater.com/store/detail/Blackhole12--rtom-black-hole-snap-on-mesh-practice-pad-12-inch",
+                    "category": "Drums"
+                },
+                {
+                    "title": "mesh drum snap ons (16 inch)",
+                    "image": "https://media.sweetwater.com/m/products/image/095cf9e1f6IIFnq16b14jcnUr38ta3GOB7RmlQz9.jpg?ha=095cf9e1f6eea1ebe5aa7575871e88fabfb7d0e3&quality=82&width=600",
+                    "alt": "mesh drum snap ons (16 inch)",
+                    "width": "120px",
+                    "height": "120px",
+                    "url": "https://www.sweetwater.com/store/detail/Blackhole16--rtom-black-hole-snap-on-mesh-practice-pad-16-inch",
+                    "category": "Drums"
+                },
+                {
+                    "title": "mesh drum snap ons (20 inch)",
+                    "image": "https://media.sweetwater.com/m/products/image/095cf9e1f6IIFnq16b14jcnUr38ta3GOB7RmlQz9.jpg?ha=095cf9e1f6eea1ebe5aa7575871e88fabfb7d0e3&quality=82&width=600",
+                    "alt": "mesh drum snap ons (20 inch)",
+                    "width": "120px",
+                    "height": "120px",
+                    "url": "https://www.sweetwater.com/store/detail/Blackhole20--rtom-black-hole-snap-on-mesh-practice-pad-20-inch",
+                    "category": "Drums"
+                },
+                {
+                    "title": "pull cord drum key",
+                    "image": "https://media.sweetwater.com/m/products/image/393a49e15dccjaQowPTbfgz1bergD6gVeOd7UWLd.jpg?ha=393a49e15d5fd62e7e923bc06f396b3218f53ec3&quality=82&width=750",
+                    "alt": "pull cord drum key",
+                    "width": "120px",
+                    "height": "120px",
+                    "url": "https://www.sweetwater.com/store/detail/DrumKeyPull--evans-pull-cord-drum-key",
+                    "category": "Drums"
+                },
+                {
+                    "title": "vic firth 5a drumsticks",
+                    "image": "https://media.sweetwater.com/m/products/image/0d9a8af5ed86LvluE3X7ezY1siC8630TNR96IV07.jpg?ha=0d9a8af5ed7b3162179c04ee5151bd8513d14808&quality=82&width=1250",
+                    "alt": "vic firth 5a drumsticks",
+                    "width": "120px",
+                    "height": "120px",
+                    "url": "https://www.sweetwater.com/store/detail/PX5A3X5A1--vic-firth-american-classic-drumsticks-extreme-5a-4-pairs",
+                    "category": "Drums"
+                },
+                {
+                    "title": "Studio Headphones",
+                    "image": "https://media.sweetwater.com/m/products/image/3329a162e3F0G0h3E3WaF0VEoBX5TFszEuQgBTij.jpg?ha=3329a162e38ee8097b56541fa8cdb00f0ee8d27e&quality=82&width=400",
+                    "alt": "Studio Headphones",
+                    "width": "120px",
+                    "height": "120px",
+                    "url": "https://www.sweetwater.com/store/detail/DT770pro80--beyerdynamic-dt-770-pro-80-ohm-closed-back-studio-mixing-headphones",
+                    "category": "Recording"
+                },
+                {
+                    "title": "drum stick bag",
+                    "image": "https://media.sweetwater.com/m/products/image/9042ceb2aflOUOeyeOhjy2a7PaygMeWMv8KcLNWx.png?ha=9042ceb2af12a296cccdabaaebdad2d9d4cd6ef3&quality=82&width=320",
+                    "alt": "drum stick bag",
+                    "width": "120px",
+                    "height": "120px",
+                    "url": "https://www.sweetwater.com/store/detail/ICONStickbag--gator-icon-series-drumstick-bag",
+                    "category": "Drums"
+                },
+                {
+                    "title": "mikasa volleyball",
+                    "image": "https://cdn11.bigcommerce.com/s-cf8ys9ikz8/images/stencil/1920w/attribute_rule_images/4135_source_1736445792.jpg",
+                    "alt": "mikasa volleyball",
+                    "width": "120px",
+                    "height": "120px",
+                    "url": "https://www.volleyballusa.com/mikasa-v200w-indoor-fivb-game-ball-free-shipping/",
+                    "category": "Volleyball"
+                },
+                {
+                    "title": "molten volleyball",
+                    "image": "https://www.allvolleyball.com/cdn/shop/files/V5M5000-3USA.jpg?v=1744059766&width=160",
+                    "alt": "molten volleyball",
+                    "width": "120px",
+                    "height": "120px",
+                    "url": "https://www.allvolleyball.com/products/molten-flistatec-usav-v5m5000-3usa-volleyball",
+                    "category": "Volleyball"
+                },
+                {
+                    "title": "volleyball cart",
+                    "image": "https://www.allvolleyball.com/cdn/shop/files/a25-758blk_5.jpg?v=1744059854&width=900",
+                    "alt": "volleyball cart",
+                    "width": "120px",
+                    "height": "120px",
+                    "url": "https://www.allvolleyball.com/products/tachikara-collapsible-ball-hammock",
+                    "category": "Volleyball"
+                },
+                {
+                    "title": "setter target",
+                    "image": "https://www.allvolleyball.com/cdn/shop/files/spectrum-volleyball-precision-trainer-volleybal-equipment-training.jpg?v=1744059846&width=160",
+                    "alt": "setter target",
+                    "width": "120px",
+                    "height": "120px",
+                    "url": "https://www.allvolleyball.com/products/spectrum-volleyball-precision-trainer",
+                    "category": "Volleyball"
+                },
+                {
+                    "title": "boundary line",
+                    "image": "https://cdn11.bigcommerce.com/s-cf8ys9ikz8/images/stencil/1920w/products/172/2007/Sliders-Attachments-2-Courts-Medium__09614.1718227548.jpg?c=2",
+                    "alt": "boundary line",
+                    "width": "120px",
+                    "height": "120px",
+                    "url": "https://www.volleyballusa.com/2-inch-pro-adjustable-boundary-lines-in-stock-ships-within-24-hours/",
+                    "category": "Volleyball"
+                },
+                {
+                    "title": "electric drum triggers (5)",
+                    "image": "https://media.sweetwater.com/m/products/image/e513788b0dTWLjrLePeLMBmzNYwK5c95d2mJ2cUA.jpg?ha=e513788b0d02ea285f70a54a46cbbd83d485358c&quality=82&width=750",
+                    "alt": "triggers",
+                    "width": "120px",
+                    "height": "120px",
+                    "url": "https://www.sweetwater.com/store/detail/BHSZT1--rtom-single-zone-trigger-for-black-hole-practice-system",
+                    "category": "Recording"
+                },
+                {
+                    "title": "electric drum module",
+                    "image": "https://media.sweetwater.com/m/products/image/7e7f587e1d6zUDNDauxEDrd7J6gcbBh0zP1GjWRf.jpg?ha=7e7f587e1da6b44291f5a07ca662e933d3e0469a&quality=82&width=750",
+                    "alt": "drum module",
+                    "width": "120px",
+                    "height": "120px",
+                    "url": "https://www.sweetwater.com/store/detail/V31Mod--roland-v-drums-v31-drum-sound-module?cond=V31Modd3",
+                    "category": "Recording"
+                },
+                {
+                    "title": "money",
+                    "image": "https://cdn-icons-png.flaticon.com/512/10384/10384161.png",
+                    "alt": "money",
+                    "width": "120px",
+                    "height": "120px",
+                    "url": "my moms paypal, venom, or zelle",
+                    "category": "Other"
+                }
+            ];
+
+            let category = 'All';
+            let saved = new Set();
+
+            try {
+                saved = new Set(
+                    JSON.parse(localStorage.getItem('tyler-gifts') || '[]')
+                );
+            } catch (e) {}
+
+            const $ = id => document.getElementById(id);
+
+            const categories = [
+                'All',
+                'Drums',
+                'Recording',
+                'Volleyball',
+                'Other'
+            ];
+
+            function retailer(p) {
+                return p.category === 'Other'
+                    ? 'Contact family for payment details'
+                    : new URL(p.url).hostname.replace('www.', '');
             }
-            return typeof value === 'number' ? `${value}px` : String(value).trim();
-        }
 
-        function toggleList(personId, personName, btnEl) {
-            const list = document.getElementById('list-' + personId);
-            const isHidden = list.style.display === 'none' || list.style.display === '';
-
-            if (isHidden) {
-                list.style.display = 'block';
-                btnEl.textContent = "Close " + personName + "'s List";
-            } else {
-                list.style.display = 'none';
-                btnEl.textContent = "Open " + personName + "'s List";
-            }
-        }
-
-        function renderWishlists(data) {
-            if (data.title) {
-                document.title = data.title;
-                document.getElementById('page-title').textContent = data.title;
+            function choose(c) {
+                category = c;
+                render();
             }
 
-            const wrapper = document.getElementById('wishlist-wrapper');
-            wrapper.innerHTML = '';
+            function toggle(i) {
+                saved.has(i) ? saved.delete(i) : saved.add(i);
 
-            (data.people || []).forEach(person => {
-                const card = document.createElement('div');
-                card.className = 'card';
+                try {
+                    localStorage.setItem(
+                        'tyler-gifts',
+                        JSON.stringify([...saved])
+                    );
+                } catch (e) {}
 
-                const heading = document.createElement('h1');
-                heading.textContent = `${person.name}'s List`;
+                render();
+                renderSaved();
+            }
 
-                const btnContainer = document.createElement('div');
-                btnContainer.className = 'btn-container';
+            function render() {
+                $('filters').replaceChildren();
 
-                const toggleBtn = document.createElement('button');
-                toggleBtn.className = 'btn';
-                toggleBtn.textContent = `Open ${person.name}'s List`;
-                toggleBtn.addEventListener('click', () => toggleList(person.id, person.name, toggleBtn));
+                categories.forEach(c => {
+                    const b = document.createElement('button');
 
-                btnContainer.appendChild(toggleBtn);
+                    b.className = 'filter' + (c === category ? ' active' : '');
+                    b.textContent = c;
+                    b.onclick = () => choose(c);
 
-                const listContainer = document.createElement('div');
-                listContainer.id = `list-${person.id}`;
-                listContainer.className = 'list-container';
-
-                const itemsBox = document.createElement('div');
-                itemsBox.className = 'items-box';
-
-                (person.items || []).forEach((item, index) => {
-                    const itemDiv = document.createElement('div');
-                    itemDiv.className = 'wishlist-item';
-
-                    const img = document.createElement('img');
-                    img.src = item.image;
-                    img.alt = item.alt || item.title;
-                    img.className = 'item-img';
-                    img.style.width = formatSize(item.width, '100px');
-                    img.style.height = formatSize(item.height, '100px');
-
-                    const label = document.createTextNode(`${index + 1}. ${item.title}`);
-                    const br = document.createElement('br');
-
-                    const linkBtn = document.createElement('button');
-                    linkBtn.className = 'btn item-link-btn';
-                    linkBtn.textContent = 'Item Link';
-                    linkBtn.addEventListener('click', () => window.open(item.url, '_blank', 'noopener,noreferrer'));
-
-                    itemDiv.appendChild(img);
-                    itemDiv.appendChild(label);
-                    itemDiv.appendChild(br);
-                    itemDiv.appendChild(linkBtn);
-                    itemsBox.appendChild(itemDiv);
+                    $('filters').append(b);
                 });
 
-                listContainer.appendChild(itemsBox);
-                card.appendChild(heading);
-                card.appendChild(btnContainer);
-                card.appendChild(listContainer);
-                wrapper.appendChild(card);
-            });
-        }
+                let items = products
+                    .map((p, i) => ({ ...p, i }))
+                    .filter(p =>
+                        (category === 'All' || p.category === category) &&
+                        p.title.toLowerCase().includes(
+                            $('search').value.toLowerCase()
+                        )
+                    );
 
-        fetch('wishlists.yml')
-            .then(response => {
-                if (!response.ok) {
-                    throw new Error(`Failed to load wishlists.yml (${response.status})`);
+                if ($('sort').value !== 'original') {
+                    items.sort((a, b) =>
+                        a.title.localeCompare(b.title) *
+                        ($('sort').value === 'az' ? 1 : -1)
+                    );
                 }
-                return response.text();
-            })
-            .then(yamlText => {
-                const data = jsyaml.load(yamlText);
-                renderWishlists(data);
-            })
-            .catch(err => {
-                document.getElementById('wishlist-wrapper').innerHTML =
-                    `<p style="color: #fca5a5;">Could not load wishlists.yml: ${err.message}</p>`;
+
+                $('count').textContent = items.length + ' gifts';
+                $('grid').replaceChildren();
+                $('bag').textContent = 'Saved gifts (' + saved.size + ')';
+
+                items.forEach(p => {
+                    const card = document.createElement('article');
+                    card.className = 'card';
+
+                    const photo = document.createElement('div');
+                    photo.className = 'photo';
+
+                    const img = document.createElement('img');
+                    img.src = p.image;
+                    img.alt = p.alt;
+                    img.loading = 'lazy';
+
+                    const heart = document.createElement('button');
+                    heart.className = 'save';
+                    heart.textContent = saved.has(p.i) ? '♥' : '♡';
+                    heart.setAttribute('aria-label', 'Toggle saved gift');
+                    heart.onclick = () => toggle(p.i);
+
+                    photo.append(img, heart);
+
+                    const info = document.createElement('div');
+                    info.className = 'info';
+
+                    const cat = document.createElement('span');
+                    cat.className = 'category';
+                    cat.textContent = p.category;
+
+                    const title = document.createElement('h3');
+                    title.textContent = p.title;
+
+                    const shop = document.createElement('p');
+                    shop.className = 'retailer';
+                    shop.textContent = retailer(p);
+
+                    const link = document.createElement(
+                        p.category === 'Other' ? 'button' : 'a'
+                    );
+
+                    link.className = 'primary';
+
+                    if (p.category === 'Other') {
+                        link.textContent = 'Payment information';
+
+                        link.onclick = () => alert(
+                            'Ask Mom for her PayPal, Venmo or Zelle details.'
+                        );
+                    } else {
+                        link.textContent = 'View Product ↗';
+                        link.href = p.url;
+                        link.target = '_blank';
+                        link.rel = 'noopener noreferrer';
+                    }
+
+                    info.append(cat, title, shop, link);
+                    card.append(photo, info);
+
+                    $('grid').append(card);
+                });
+            }
+
+            function renderSaved() {
+                const list = $('saved-list');
+
+                list.replaceChildren();
+
+                if (!saved.size) {
+                    list.textContent = 'No saved gifts yet.';
+                }
+
+                saved.forEach(i => {
+                    const p = products[i];
+
+                    if (!p) {
+                        return;
+                    }
+
+                    const row = document.createElement('div');
+                    row.className = 'saved-row';
+
+                    const img = document.createElement('img');
+                    img.src = p.image;
+                    img.alt = p.alt;
+
+                    const a = document.createElement('a');
+                    a.textContent = p.title;
+
+                    if (p.category !== 'Other') {
+                        a.href = p.url;
+                        a.target = '_blank';
+                        a.rel = 'noopener noreferrer';
+                    }
+
+                    const b = document.createElement('button');
+                    b.className = 'remove';
+                    b.textContent = 'Remove';
+                    b.onclick = () => toggle(i);
+
+                    row.append(img, a, b);
+                    list.append(row);
+                });
+            }
+
+            $('search').oninput = render;
+            $('sort').onchange = render;
+
+            $('bag').onclick = () => {
+                renderSaved();
+                $('dialog').showModal();
+            };
+
+            $('close').onclick = () => $('dialog').close();
+
+            document.querySelectorAll('[data-nav]').forEach(a => {
+                a.onclick = () => choose(a.dataset.nav);
             });
-    </script>
-</body>
+
+            render();
+        </script>
+    </body>
 </html>
